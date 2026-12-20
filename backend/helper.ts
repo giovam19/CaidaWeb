@@ -1,6 +1,6 @@
 import { Socket } from "socket.io";
-import SeatDTO from "../shared/DTO/SeatDTO";
-import UserDTO from "../shared/DTO/UserDTO";
+import type { SeatDTO } from "../shared/dist/SeatDTO";
+import type { UserDTO } from "../shared/dist/UserDTO";
 
 export interface CustomSocket extends Socket {
     user?: UserDTO;

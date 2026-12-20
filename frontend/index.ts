@@ -1,6 +1,10 @@
-const express = require('express');
-const path = require('path');
-const http = require('http');
+import express from 'express';
+import { fileURLToPath } from 'url';
+import path from 'path';
+import http from 'http';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const servidor = http.createServer(app);
@@ -13,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 // archivos estáticos
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'views')));
+app.use('/shared', express.static(path.join(__dirname, '../shared')));
 
 // rutas
 app.get('/', (req, res) => {

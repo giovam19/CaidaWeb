@@ -11,6 +11,7 @@ class Game {
     private numPlayers: number;
     private table: Card[];
     private startingPlayer: number;
+    private isStarted: boolean;
 
     public constructor(id: string, deck: Deck, players: Player[], tableId: number) {
         this.id = id;
@@ -21,6 +22,7 @@ class Game {
         this.numPlayers = players.length;
         this.table = [];
         this.startingPlayer = 0;
+        this.isStarted = false;
     }
 
     public IsAuthentic(tableId: number, gameId: string) {
@@ -29,6 +31,10 @@ class Game {
 
     public GetPlayers() {
         return this.players;
+    }
+
+    public HasStarted() {
+        return this.isStarted;
     }
 
     public invoke() {

@@ -1,6 +1,6 @@
 import Card from "./Card"
-import UserDTO from "../../shared/DTO/UserDTO"
-import SeatDTO from "../../shared/DTO/SeatDTO"
+import type { UserDTO }from "../../shared/dist/UserDTO"
+import type { SeatDTO }from "../../shared/dist/SeatDTO"
 
 class Player {
     private id: string;

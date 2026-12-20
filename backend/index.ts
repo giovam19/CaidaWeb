@@ -10,11 +10,13 @@ import Users from './services/Users'
 import LogManager from './services/Logs'
 import { AuthRequest, validateJWT } from './middleware/Auth'
 import { CustomSocket } from "./helper";
-import { AuthResponse, JWTResponse } from "../shared/DTO/ResponseDTO";
+import { AuthResponse, JWTResponse } from "../shared/dist/ResponseDTO";
 import LobbyController from './controllers/LobbyController'
 import GameController from './controllers/GameController'
 import LobbySockets from './sockets/lobby'
-import UserDTO from "../shared/DTO/UserDTO";
+import GameSockets from './sockets/game'
+import type { UserDTO } from "../shared/dist/UserDTO";
+import Game from "./models/Game";
 
 const mutex = new Mutex();
 const lobbyController = new LobbyController();
@@ -78,12 +80,13 @@ app.post('/register', async function (req, res) {
 
 app.post('/checkGame', function (req, res) {
     const params = req.body;
-    var game = gameController.CheckGameId(params.id, params.gameId);
+    var game = gameController.CheckGameId(params.tableId, params.gameId);
+    var isInGame = gameController.IsPlayerInTable(params.tableId, params.user);
 
-    if (game) {
+    if (isInGame && game instanceof Game) {
         res.status(200).json(game);
     } else {
-        res.status(400).json(null);
+        res.status(400).json(game);
     }
 });
 
@@ -120,6 +123,7 @@ io.on('connection', async (socket: CustomSocket) => {
     socket.emit('render-lobby', lobbyController.GetTables());
 
     await LobbySockets.logic(io, socket, mutex, lobbyController, gameController);
+    await GameSockets.logic(io, socket, mutex, lobbyController, gameController);
 
     socket.on('disconnecting', async () => {
         await LobbySockets.disconnect(io, socket, mutex, lobbyController);

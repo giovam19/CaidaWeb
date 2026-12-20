@@ -2,7 +2,8 @@ import crypto from "crypto"
 import Game from "../models/Game"
 import Deck from "../models/Deck"
 import Player from "../models/Player";
-import UserDTO from "../../shared/DTO/UserDTO";
+import type { UserDTO } from "../../shared/dist/UserDTO";
+import { BasicResponse } from "../../shared/dist/ResponseDTO";
 
 class GameController {
     readonly NUM_GAMES = 2;
@@ -19,20 +20,29 @@ class GameController {
         return gameId;
     }
 
-    public CheckGameId(id: number, gameId: string): Game | null {
+    public CheckGameId(id: number, gameId: string): Game | BasicResponse {
         const game = this.games[id-1];
 
         if (game != null && game.IsAuthentic(id, gameId)) {
             return game;
         }
 
-        return null;
+        return {code: 400, message: `Game en mesa ${id} con id ${gameId} no existe.`} as BasicResponse;
     }
 
-    public PrepareGameForTable(id: number, user: UserDTO) {
+    public IsPlayerInTable(id: number, user: UserDTO): boolean {
         var game = this.games[id-1]!;
-        game.GetPlayers().find(player => player.GetUsername() == user.username);
+        var player = game.GetPlayers().find(player => player.GetUsername() == user.username);
+
+        return player instanceof Player;
+    }
+
+    public GetGameByID(id: number): Game | null {
+        if (id > this.NUM_GAMES || id < 0)
+            return null;
+
+        return this.games[id]!;
     }
 }
 
-export = GameController
+export = GameController;

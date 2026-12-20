@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "rootDir": "./DTO",
+    "outDir": "./dist",
+    "module": "ESNext",
+    "target": "ES6",
+    "declaration": true,
+    "strict": true
+  },
+  "include": ["DTO/**/*"]
+}

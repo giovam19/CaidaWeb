@@ -3,10 +3,10 @@ import { CustomSocket } from "../helper";
 import LogManager from "../services/Logs"
 import Mutex from "../services/Mutex";
 import LobbyController from "../controllers/LobbyController";
-import SeatDTO from "../../shared/DTO/SeatDTO";
-import UserDTO from "../../shared/DTO/UserDTO";
+import type { SeatDTO } from "../../shared/dist/SeatDTO";
+import type { UserDTO } from "../../shared/dist/UserDTO";
 import Table from "../models/Table";
-import { BasicResponse, GameData } from "../../shared/DTO/ResponseDTO";
+import { BasicResponse, GameData } from "../../shared/dist/ResponseDTO";
 import GameController from "../controllers/GameController";
 import Player from "../models/Player";
 

@@ -1,8 +1,8 @@
 import { Response, NextFunction } from "express";
 import { Request } from "express";
 import jwt from "jsonwebtoken";
-import UserDTO from "../../shared/DTO/UserDTO";
-import { JWTResponse } from "../../shared/DTO/ResponseDTO";
+import type { UserDTO } from "../../shared/dist/UserDTO";
+import type { JWTResponse } from "../../shared/dist/ResponseDTO";
 
 export interface AuthRequest extends Request {
     user?: UserDTO;

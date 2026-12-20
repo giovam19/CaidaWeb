@@ -1,6 +1,6 @@
-import { BasicResponse } from "../../shared/DTO/ResponseDTO";
-import SeatDTO from "../../shared/DTO/SeatDTO";
-import UserDTO from "../../shared/DTO/UserDTO";
+import { BasicResponse } from "../../shared/dist/ResponseDTO";
+import type { SeatDTO } from "../../shared/dist/SeatDTO";
+import type { UserDTO } from "../../shared/dist/UserDTO";
 import Table from "../models/Table";
 
 class LobbyController {

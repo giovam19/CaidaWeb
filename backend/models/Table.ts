@@ -1,7 +1,7 @@
 import Team from "./Team";
 import Player from "./Player";
-import UserDTO from "../../shared/DTO/UserDTO";
-import SeatDTO from "../../shared/DTO/SeatDTO";
+import type { UserDTO } from "../../shared/dist/UserDTO";
+import type { SeatDTO } from "../../shared/dist/SeatDTO";
 
 class Table {
     private id: number;

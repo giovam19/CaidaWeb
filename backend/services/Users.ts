@@ -2,7 +2,7 @@ import { RowDataPacket } from "mysql2";
 import bcrypt from "bcryptjs"
 import db from "../db/db"
 import { EmptyOrRows } from "../helper";
-import { LogginResponse, RegisterResponse } from "../../shared/DTO/ResponseDTO";
+import type { LogginResponse, RegisterResponse } from "../../shared/dist/ResponseDTO";
 
 interface User extends RowDataPacket {
     id: string;
