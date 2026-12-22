@@ -1,7 +1,8 @@
 import type { Socket } from "socket.io-client";
 import { Common } from "./common.js";
 import type { UserDTO } from "../../../shared/dist/UserDTO";
-import type { BasicResponse, GameData, JWTResponse } from "../../../shared/dist/ResponseDTO";
+import type { GameData } from "../../../shared/dist/GameDTO";
+import type { BasicResponse, JWTResponse } from "../../../shared/dist/ResponseDTO";
 import type { TableDTO } from "../../../shared/dist/TableDTO";
 import type { SeatDTO }from "../../../shared/dist/SeatDTO";
 

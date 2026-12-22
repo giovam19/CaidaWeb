@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "serve": "nodemon --exec ts-node index.ts",
+    "build:shared": "tsc -p ../shared/tsconfig.json",
     "build": "tsc",
     "start": "ts-node dist/index.ts"
   },

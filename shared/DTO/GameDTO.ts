@@ -12,3 +12,8 @@ export interface GameDTO {
     table: CardDTO[];
     startingPlayer: number;
 }
+
+export interface GameData {
+    tableId: number;
+    gameId: string;
+}

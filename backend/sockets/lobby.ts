@@ -6,7 +6,8 @@ import LobbyController from "../controllers/LobbyController";
 import type { SeatDTO } from "../../shared/dist/SeatDTO";
 import type { UserDTO } from "../../shared/dist/UserDTO";
 import Table from "../models/Table";
-import { BasicResponse, GameData } from "../../shared/dist/ResponseDTO";
+import type { GameData } from "../../shared/dist/GameDTO";
+import type { BasicResponse } from "../../shared/dist/ResponseDTO";
 import GameController from "../controllers/GameController";
 import Player from "../models/Player";
 
