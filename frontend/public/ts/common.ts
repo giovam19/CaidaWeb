@@ -27,7 +27,9 @@ export const Common = {
         }
 
         try {
-            return fetch(url, options).then(res => res.json());
+            return fetch(url, options).then(res => res.json()).catch(error => {
+                return {code: 400, message: error} as BasicResponse;
+            });
         } catch (error) {
             return new Promise((resolve) => {
                 resolve({code: 400, message: error} as BasicResponse);

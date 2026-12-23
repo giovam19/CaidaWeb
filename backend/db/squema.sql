@@ -1,10 +1,10 @@
 DROP DATABASE IF EXISTS caida;
 CREATE DATABASE caida;
-USE caida;
+\connect caida
 
 DROP TABLE IF EXISTS users CASCADE;
 CREATE TABLE users(
-	id			CHAR(36) NOT NULL PRIMARY KEY DEFAULT (UUID()),	
+	id			UUID NOT NULL PRIMARY KEY DEFAULT gen_random_uuid(),
     email		VARCHAR(255),
 	name		VARCHAR(255),
     username	VARCHAR(255),

@@ -4,7 +4,6 @@
   "description": "juego de cartas",
   "main": "dist/index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "serve": "nodemon --exec ts-node index.ts",
     "build:shared": "tsc -p ../shared/tsconfig.json",
     "build": "tsc",
@@ -21,6 +20,7 @@
   },
   "homepage": "https://github.com/giovam19/CaidaWeb#readme",
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
@@ -31,11 +31,12 @@
     "dotenv": "^17.4.2",
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.22.0",
+    "pg": "^8.16.3",
     "socket.io": "^4.7.4"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "@types/pg": "^8.15.5",
     "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"

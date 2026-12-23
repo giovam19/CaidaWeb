@@ -1,9 +1,9 @@
+import "dotenv/config";
 import express from "express";
 import http from "http";
 import cors from "cors";
 import jwt from "jsonwebtoken";
 import { Server } from "socket.io";
-import dotenv from "dotenv"
 
 import Mutex from './services/Mutex'
 import Users from './services/Users'
@@ -31,8 +31,6 @@ const io = new Server(servidor, {
     }
 });
 
-dotenv.config()
-
 app.use(cors({
     origin: "*"
 }));
@@ -43,6 +41,9 @@ app.use(express.urlencoded({ extended: true }));
 
 //Metodos HTTP
 //-------------------------------- GET --------------------------------//
+app.get('/', function(req, res) {
+    res.status(200).json({ message: "Server is running" });
+});
 app.get('/me', validateJWT, function(req: AuthRequest, res) {
     res.status(200).json({ token: true, message: "Valid token", user: req.user } as JWTResponse);
 });

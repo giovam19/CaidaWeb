@@ -2,6 +2,10 @@ import type { JWTResponse, BasicResponse, AuthResponse } from "../../../shared/d
 import { Common } from "./common.js";
 
 async function init() {
+    if (!localStorage.getItem("token")) {
+        return;
+    }
+
     const result = await Common.sendRequest<JWTResponse>("GET", "/me", null, true);
 
     if (!Common.isErrorResponse(result) && result.token) {

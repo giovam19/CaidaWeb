@@ -1,18 +1,15 @@
-import mysql, {ConnectionOptions, QueryValues, RowDataPacket} from 'mysql2/promise'
+import { neon } from '@neondatabase/serverless';
 
-async function query(sql: string, params: QueryValues): Promise<RowDataPacket[]> {
-    const access: ConnectionOptions = {
-        host: process.env.DB_HOST!,
-        port: parseInt(process.env.DB_PORT!),
-        user: process.env.DB_USER!,
-        password: process.env.DB_PASSWORD!,
-        database: process.env.DB_NAME!
-    };
+const databaseUrl = process.env.DATABASE_URL;
 
-    const connection = await mysql.createConnection(access);
-    const [results] = await connection.query<RowDataPacket[]>(sql, params);
+if (!databaseUrl) {
+    throw new Error("Falta configurar DATABASE_URL para conectar con Neon.");
+}
 
-    return results;
+const sql = neon(databaseUrl);
+
+async function query(text: string, params: any[] = []) {
+    return sql.query(text, params);
 }
 
 export = {

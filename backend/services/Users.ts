@@ -1,10 +1,10 @@
-import { RowDataPacket } from "mysql2";
+import { QueryResultRow } from "pg";
 import bcrypt from "bcryptjs"
 import db from "../db/db"
 import { EmptyOrRows } from "../helper";
 import type { LogginResponse, RegisterResponse } from "../../shared/dist/ResponseDTO";
 
-interface User extends RowDataPacket {
+interface User extends QueryResultRow {
     id: string;
     username: string;
     email: string;
@@ -14,9 +14,9 @@ interface User extends RowDataPacket {
 async function loggin(email: string, pass: string): Promise<LogginResponse> {
     try {
         const rows = await db.query(
-            `SELECT id, username, email, password FROM users WHERE email = ?`,
+            `SELECT id, username, email, password FROM users WHERE email = $1`,
             [email]
-        ) as User[];    
+        ) as User[];
         var data = validateLogin(rows, pass);
     
         return data;
@@ -40,7 +40,7 @@ async function register(email: string, name: string, username: string, pass: str
 
         const salt = await bcrypt.genSalt(10);
         const encryptedPass = await bcrypt.hash(pass, salt);
-        await db.query(`INSERT INTO users (name, username, email, password) VALUES (?, ?, ?, ?)`, [name, username, email, encryptedPass]);
+        await db.query(`INSERT INTO users (name, username, email, password) VALUES ($1, $2, $3, $4)`, [name, username, email, encryptedPass]);
 
         return {isError: false, message: "Usuario registrado"};
     } catch (err) {
@@ -50,7 +50,7 @@ async function register(email: string, name: string, username: string, pass: str
 }
 
 async function existEmail(email: string) {
-    const rows = await db.query(`SELECT email FROM users WHERE email = ?`, [email]) as User[];
+    const rows = await db.query(`SELECT email FROM users WHERE email = $1`, [email]) as User[];
     var data = EmptyOrRows(rows) as User[];
 
     if (data.length > 0) {
@@ -61,7 +61,7 @@ async function existEmail(email: string) {
 }
 
 async function existUsername(username: string) {
-    const rows = await db.query(`SELECT username FROM users WHERE username = ?`, [username]) as User[];
+    const rows = await db.query(`SELECT username FROM users WHERE username = $1`, [username]) as User[];
     var data = EmptyOrRows(rows) as User[];
 
     if (data.length > 0) {
